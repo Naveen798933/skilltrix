@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Options - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="dashboard.html" class="login-btn">Dashboard</a>
+        </div>
+    </nav>
+    <section class="courses-section" style="padding-top: 8rem; min-height: 100vh;">
+        <div class="section-header center">
+            <h2>Course Catalog</h2>
+            <p>Enroll in the best industry-led courses with hands-on projects.</p>
+        </div>
+        <div class="courses-grid" id="user-courses-grid" style="margin-top: 3rem;">
+            <!-- Loaded dynamically via JS -->
+        </div>
+    </section>
+    <script src="../scripts/darkmode.js"></script>
+    <script src="../scripts/courses.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderUserCoursesGrid('user-courses-grid');
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

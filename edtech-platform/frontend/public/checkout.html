@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .checkout-layout { padding: 8rem 5% 5rem; display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+        .checkout-form { background-color: var(--card-bg); padding: 2.5rem; border-radius: 1.5rem; border: 1px solid var(--border-color); }
+        .order-summary { background-color: var(--bg-color); padding: 2.5rem; border-radius: 1.5rem; border: 1px solid var(--border-color); height: fit-content; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group input { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color); }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+        .total { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
+        .pay-btn { background-color: #10B981; color: white; width: 100%; padding: 1rem; border: none; border-radius: 0.5rem; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 1.5rem; transition: background 0.2s; }
+        .pay-btn:hover { background-color: #059669; }
+        .secure-badge { text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.875rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions"><button id="theme-toggle" class="theme-btn">🌙</button></div>
+    </nav>
+
+    <div class="checkout-layout">
+        <div class="checkout-form">
+            <h2 style="margin-bottom: 2rem;">Billing Details</h2>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Enter Name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="Enter Email">
+                </div>
+                <h3 style="margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Payment Method</h3>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" required placeholder="XXXX XXXX XXXX XXXX">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" required placeholder="MM/YY">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" required placeholder="123">
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h2 style="margin-bottom: 2rem;">Order Summary</h2>
+            <div class="summary-item">
+                <span id="course-title" style="font-weight: 600;">Selected Course</span>
+                <span id="course-price">₹1,999</span>
+            </div>
+            <div class="summary-item" style="border: none;">
+                <span>Tax (18% GST)</span>
+                <span id="course-tax">₹360</span>
+            </div>
+            <div class="summary-item" id="discount-row" style="display: none; color: #10B981;">
+                <span>Referral Discount</span>
+                <span id="course-discount">-₹100</span>
+            </div>
+            <div class="summary-item" style="border-top: 2px solid var(--border-color); padding-top: 1rem;">
+                <span style="font-weight: bold; font-size: 1.2rem;">Total</span>
+                <span class="total" id="course-total">₹2,359</span>
+            </div>
+            
+            <div style="margin: 1.5rem 0; display: flex; gap: 0.5rem;">
+                <input type="text" id="apply-refcode" placeholder="Enter Referral Code" style="flex: 1; padding: 0.5rem; text-transform: uppercase; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color);">
+                <button type="button" onclick="applyReferralCode()" style="padding: 0.5rem 1rem; background: var(--border-color); color: var(--text-color); border: none; border-radius: 0.5rem; cursor: pointer; font-weight: 600;">Apply</button>
+            </div>
+            
+            <button class="pay-btn" onclick="processPayment()">Pay Securely</button>
+            <div class="secure-badge">
+                🔒 256-Bit SSL Encrypted Checkout
+            </div>
+        </div>
+    </div>
+
+    <script src="../scripts/darkmode.js"></script>
+    <script>
+        // Mock Payment Setup based on LocalStorage Course selection
+        let basePrice = 0;
+        let discountApplied = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkoutCourseId = localStorage.getItem('checkout_course_id');
+            if(checkoutCourseId) {
+                const courses = JSON.parse(localStorage.getItem('skilltrix_courses'));
+                const course = courses.find(c => c.id === checkoutCourseId);
+                if(course) {
+                    basePrice = course.price;
+                    document.getElementById('course-title').textContent = course.title;
+                    document.getElementById('course-price').textContent = `₹${basePrice}`;
+                    updateTotals();
+                }
+            }
+        });
+
+        function updateTotals() {
+            // Ensure basePrice is a number to prevent string concatenation bugs
+            const numericBasePrice = parseInt(basePrice, 10);
+            
+            // Tax is always 18% of the listed retail course price
+            const tax = Math.round(numericBasePrice * 0.18);
+            
+            // Subtract flat discount from the Final Grand Total
+            let finalTotal = numericBasePrice + tax;
+            if (discountApplied) {
+                finalTotal = Math.max(0, finalTotal - 100);
+            }
+            
+            document.getElementById('course-tax').textContent = `₹${tax}`;
+            document.getElementById('course-total').textContent = `₹${finalTotal}`;
+        }
+
+        function applyReferralCode() {
+            const codeInput = document.getElementById('apply-refcode').value.trim().toUpperCase();
+            // Main fixed referral codes plus dynamic student codes logic support
+            const validMainCodes = ['NAVIN3130', 'JOEL204', 'SURYA552', 'PRAVEEN692', 'MANIKANTA849', 'SATISH730'];
+            
+            // Allow if it's a main code OR looks like a generated code (e.g. JOHN770)
+            if (validMainCodes.includes(codeInput) || codeInput.length > 4) {
+                if (!discountApplied) {
+                    discountApplied = true;
+                    document.getElementById('discount-row').style.display = 'flex';
+                    updateTotals();
+                    alert("₹100 Referral Discount Applied!");
+                } else {
+                    alert("Discount already applied.");
+                }
+            } else {
+                alert("Invalid Referral Code.");
+            }
+        }
+
+        function processPayment() {
+            const formInputs = document.querySelectorAll('#payment-form input');
+            let valid = true;
+            formInputs.forEach(input => { if(!input.value) valid = false; });
+            
+            if(!valid) {
+                alert("Please fill in all billing and card details.");
+                return;
+            }
+
+            // Simulate successful payment delay
+            const btn = document.querySelector('.pay-btn');
+            btn.textContent = "Processing...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                alert("Payment Successful! Welcome to the course.");
+                window.location.href = "course-details.html";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
+
+

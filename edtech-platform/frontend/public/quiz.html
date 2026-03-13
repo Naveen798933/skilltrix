@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Engine - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 100px auto 2rem;
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .option {
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .option:hover {
+            background-color: var(--bg-color);
+            border-color: var(--primary-color);
+        }
+        .option.selected {
+            background-color: rgba(79, 70, 229, 0.1);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        .progress-indicator {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar" style="position: fixed;">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="dashboard.html" class="login-btn">Exit Quiz</a>
+        </div>
+    </nav>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h1 style="font-size: 2rem;">Full-Stack React & Node Final Quiz</h1>
+            <p style="color: var(--text-muted);">Pass with 40%+ to earn your certificate</p>
+        </div>
+        <div id="quiz-block">
+            <div class="question-text">1. What is the primary purpose of Express JS middlewares?</div>
+            <div class="options">
+                <div class="option" onclick="this.parentElement.querySelectorAll('.option').forEach(el=>el.classList.remove('selected')); this.classList.add('selected');">
+                    <input type="radio" name="q1"> 
+                    <span>To connect directly to the database without controllers.</span>
+                </div>
+                <div class="option selected">
+                    <input type="radio" name="q1" checked> 
+                    <span>Functions that have access to the request object, response object, and the next middleware.</span>
+                </div>
+                <div class="option" onclick="this.parentElement.querySelectorAll('.option').forEach(el=>el.classList.remove('selected')); this.classList.add('selected');">
+                    <input type="radio" name="q1"> 
+                    <span>To render HTML templates exclusively.</span>
+                </div>
+                <div class="option" onclick="this.parentElement.querySelectorAll('.option').forEach(el=>el.classList.remove('selected')); this.classList.add('selected');">
+                    <input type="radio" name="q1"> 
+                    <span>To replace Node JS core modules.</span>
+                </div>
+            </div>
+            <div class="quiz-footer">
+                <span class="progress-indicator">Question 1 of 10</span>
+                <a href="quiz-result.html" class="btn-primary">Next Question &rarr;</a>
+            </div>
+        </div>
+    </div>
+    <script src="../scripts/darkmode.js"></script>
+</body>
+</html>
+
+
+
+
+

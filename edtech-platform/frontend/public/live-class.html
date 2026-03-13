@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Class - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .live-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+        .video-content {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .stream-container {
+            width: 100%;
+            background-color: black;
+            aspect-ratio: 16/9;
+            border-radius: 1rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+        .live-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #E11D48;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pulsing-dot { width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); } }
+        
+        .chat-sidebar {
+            width: 350px;
+            background-color: var(--card-bg);
+            border-left: 1px solid var(--border-color);
+            height: calc(100vh - 70px);
+            position: fixed;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: bold;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .chat-msg {
+            font-size: 0.875rem;
+        }
+        .chat-user { font-weight: bold; color: var(--primary-color); margin-right: 0.5rem; }
+        .chat-input {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .chat-input input { flex: 1; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color); }
+        .chat-input button { background: var(--primary-color); color: white; border: none; padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar" style="position: fixed;">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="dashboard.html" class="login-btn">Leave Session</a>
+        </div>
+    </nav>
+    <div class="live-layout">
+        <div class="video-content" style="margin-right: 350px;">
+            <div class="stream-container" style="background-color: #ffffff; cursor: crosshair;">
+                <div class="live-badge"><div class="pulsing-dot"></div> LIVE</div>
+                <canvas id="whiteboard" style="width: 100%; height: 100%; touch-action: none;"></canvas>
+            </div>
+            
+            <div class="whiteboard-tools" style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center; background: var(--card-bg); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                <span style="font-weight: bold; font-size: 0.875rem;">Whiteboard Tools:</span>
+                <button id="color-black" style="background: #000000; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border-color); cursor: pointer;"></button>
+                <button id="color-red" style="background: #E11D48; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border-color); cursor: pointer;"></button>
+                <button id="color-blue" style="background: #2563EB; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border-color); cursor: pointer;"></button>
+                <button id="color-green" style="background: #16A34A; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border-color); cursor: pointer;"></button>
+                <div style="flex: 1;"></div>
+                <button id="btn-clear" style="padding: 0.5rem 1rem; border: none; border-radius: 0.25rem; background: var(--bg-color); color: var(--text-color); cursor: pointer; border: 1px solid var(--border-color); font-weight: bold;">Clear Board</button>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <h1 style="font-size: 1.5rem;" id="live-title">Live Whiteboard Session</h1>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;" id="live-details">Host: Instructor | Viewers: 0</p>
+            </div>
+        </div>
+        <aside class="chat-sidebar">
+            <div class="chat-header">Live Chat</div>
+            <div class="chat-messages" id="chat-messages-container">
+                <div class="chat-msg"><span class="chat-user">System:</span> Welcome to the live session! Please be respectful in chat.</div>
+            </div>
+            <div class="chat-input" id="chat-actions-container" style="flex-direction: column;">
+                <button id="btn-create-poll" style="display: none; width: 100%; margin-bottom: 0.5rem; background: var(--secondary-color, #8B5CF6); color: white; border: none; padding: 0.75rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer;">📊 Launch Poll</button>
+                <div style="display: flex; gap: 0.5rem; width: 100%;">
+                    <input type="text" id="chat-input-field" placeholder="Type a message...">
+                    <button id="chat-send-btn">Send</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Poll Creation Modal -->
+    <div id="modal-create-poll" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: var(--card-bg); padding: 2rem; border-radius: 1rem; width: 400px; color: var(--text-color); border: 1px solid var(--border-color);">
+            <h2 style="margin-bottom: 1rem;">Create Live Poll</h2>
+            <input type="text" id="poll-q" placeholder="Question?" style="width: 100%; margin-bottom: 1rem; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color);">
+            <div style="font-weight: bold; margin-bottom: 0.5rem; font-size: 0.875rem;">Options</div>
+            <input type="text" id="poll-opt1" placeholder="Option A" style="width: 100%; margin-bottom: 0.5rem; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color);">
+            <input type="text" id="poll-opt2" placeholder="Option B" style="width: 100%; margin-bottom: 1.5rem; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color);">
+            <div style="display: flex; gap: 1rem;">
+                <button id="btn-submit-poll" style="flex: 1; padding: 0.75rem; background: var(--primary-color); color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: bold;">Launch Poll</button>
+                <button id="btn-cancel-poll" style="flex: 1; padding: 0.75rem; background: #64748b; color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: bold;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Poll Display -->
+    <div id="active-poll-container" style="display: none; position: fixed; top: 90px; right: 370px; background: var(--card-bg); color: var(--text-color); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 320px; z-index: 10;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div style="background: var(--secondary-color, #8B5CF6); color: white; font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 1rem; font-weight: bold; display: inline-block; margin-bottom: 0.5rem;">📊 LIVE POLL</div>
+            <button id="btn-close-poll" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; line-height: 1; color: var(--text-muted);">&times;</button>
+        </div>
+        <h3 id="poll-display-q" style="font-size: 1.1rem; margin: 0 0 1rem 0; line-height: 1.4;">Question?</h3>
+        <div id="poll-options-container" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <!-- Options injected here -->
+        </div>
+    </div>
+    <script src="../scripts/darkmode.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, setDoc, doc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+        // Must match your auth.js credentials
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhYH0N6UugoUSZ0gEMcAKMch2NArZnQCI",
+            authDomain: "skilltrix-afc26.firebaseapp.com",
+            projectId: "skilltrix-afc26",
+            storageBucket: "skilltrix-afc26.firebasestorage.app",
+            messagingSenderId: "896452754860", 
+            appId: "1:896452754860:web:961d49f8323ed89f20ce09"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- WebSocket Setup ---
+        // Expecting the backend to be hosted on the same domain or a specific prod URL
+        // For local dev without a running node server, this connection will fail gracefully
+        const socket = io("http://localhost:5000", { reconnectionAttempts: 3 });
+
+        // Get Current User
+        let currentUser = { name: "Guest Viewer", uid: "guest_" + Math.floor(Math.random()*1000) };
+        const userStr = localStorage.getItem('skilltrix_user');
+        if(userStr) currentUser = JSON.parse(userStr);
+        
+        // Notify server of presence
+        socket.emit('user_join', currentUser);
+
+        const chatContainer = document.getElementById('chat-messages-container');
+        const chatInput = document.getElementById('chat-input-field');
+        const sendBtn = document.getElementById('chat-send-btn');
+
+        // Allow sending with Enter key
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        async function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            chatInput.value = ''; // clear instantly for UX
+
+            try {
+                const isInstructor = currentUser.role === 'admin' || currentUser.name.includes('Admin');
+                const color = isInstructor ? '#E11D48' : 'var(--primary-color)';
+
+                await addDoc(collection(db, "live_chat"), {
+                    text: text,
+                    senderName: currentUser.name,
+                    uid: currentUser.uid,
+                    color: color,
+                    timestamp: serverTimestamp()
+                });
+            } catch (error) {
+                console.error("Error sending message: ", error);
+                alert("Could not send message. Check console.");
+            }
+        }
+
+        // Listen for Real-Time Incoming Messages
+        const q = query(collection(db, "live_chat"), orderBy("timestamp", "asc"));
+        
+        onSnapshot(q, (snapshot) => {
+            // Keep the system message, remove the rest to redraw
+            chatContainer.innerHTML = '<div class="chat-msg"><span class="chat-user">System:</span> Welcome to the live session! Real-time syncing active.</div>';
+            
+            snapshot.forEach((doc) => {
+                const msg = doc.data();
+                const div = document.createElement('div');
+                div.className = 'chat-msg';
+                div.innerHTML = `<span class="chat-user" style="color: ${msg.color || 'var(--primary-color)'}">${msg.senderName}:</span> ${msg.text}`;
+                chatContainer.appendChild(div);
+            });
+            
+            // Auto-scroll to bottom
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        });
+
+        // Simulate Viewer Count Bump
+        setInterval(() => {
+            const viewers = 142 + Math.floor(Math.random() * 15);
+            document.getElementById('live-details').textContent = `Host: Instructor | Viewers: ${viewers}`;
+        }, 5000);
+
+        // --- WHITEBOARD LOGIC ---
+        const canvas = document.getElementById('whiteboard');
+        const ctx = canvas.getContext('2d');
+
+        // Make canvas fit container exactly
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        // Call it initially next tick so container is sized
+        setTimeout(resizeCanvas, 0);
+
+        let drawing = false;
+        let currentStyle = { color: 'black' };
+
+        canvas.addEventListener('mousedown', onMouseDown, false);
+        canvas.addEventListener('mouseup', onMouseUp, false);
+        canvas.addEventListener('mouseout', onMouseUp, false);
+        canvas.addEventListener('mousemove', throttle(onMouseMove, 10), false);
+
+        canvas.addEventListener('touchstart', onMouseDown, { passive: false });
+        canvas.addEventListener('touchend', onMouseUp, false);
+        canvas.addEventListener('touchcancel', onMouseUp, false);
+        canvas.addEventListener('touchmove', throttle(onMouseMove, 10), { passive: false });
+
+        function drawLine(x0, y0, x1, y1, color, emit) {
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.closePath();
+
+            if (!emit) { return; }
+
+            const w = canvas.width;
+            const h = canvas.height;
+            const drawData = {
+                x0: x0 / w,
+                y0: y0 / h,
+                x1: x1 / w,
+                y1: y1 / h,
+                color: color
+            };
+            
+            // Broadcast via Socket.io
+            socket.emit('draw_line', drawData);
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX;
+            let clientY = e.clientY;
+
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+                e.preventDefault(); // Prevent scrolling while drawing on touch
+            }
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function onMouseDown(e) {
+            drawing = true;
+            const pos = getPos(e);
+            currentStyle.x = pos.x;
+            currentStyle.y = pos.y;
+        }
+
+        function onMouseUp(e) {
+            if (!drawing) { return; }
+            drawing = false;
+            // Draw a dot if they just clicked without moving
+            const pos = getPos(e);
+            drawLine(currentStyle.x, currentStyle.y, pos.x, pos.y, currentStyle.color, true);
+        }
+
+        function onMouseMove(e) {
+            if (!drawing) { return; }
+            const pos = getPos(e);
+            drawLine(currentStyle.x, currentStyle.y, pos.x, pos.y, currentStyle.color, true);
+            currentStyle.x = pos.x;
+            currentStyle.y = pos.y;
+        }
+
+        function throttle(callback, delay) {
+            let previousCall = new Date().getTime();
+            return function() {
+                const time = new Date().getTime();
+                if ((time - previousCall) >= delay) {
+                    previousCall = time;
+                    callback.apply(null, arguments);
+                }
+            };
+        }
+
+        function onDrawingEvent(data) {
+            const w = canvas.width;
+            const h = canvas.height;
+            drawLine(data.x0 * w, data.y0 * h, data.x1 * w, data.y1 * h, data.color, false);
+        }
+
+        // Tools
+        document.getElementById('color-black').addEventListener('click', () => currentStyle.color = '#000000');
+        document.getElementById('color-red').addEventListener('click', () => currentStyle.color = '#E11D48');
+        document.getElementById('color-blue').addEventListener('click', () => currentStyle.color = '#2563EB');
+        document.getElementById('color-green').addEventListener('click', () => currentStyle.color = '#16A34A');
+        
+        document.getElementById('btn-clear').addEventListener('click', () => {
+            clearBoard();
+            socket.emit('clear_board');
+        });
+
+        function clearBoard() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Listen for remote events (Socket.io)
+        socket.on('draw_line', (data) => {
+            if (data) onDrawingEvent(data);
+        });
+        
+        socket.on('clear_board', () => {
+            clearBoard();
+        });
+        
+        socket.on('poll_sync', (pollData) => {
+            showPoll(pollData);
+        });
+
+        // --- POLL LOGIC ---
+        const isInstructorCheck = currentUser.role === 'admin' || currentUser.name.includes('Admin');
+        if (isInstructorCheck) {
+            document.getElementById('btn-create-poll').style.display = 'block';
+        }
+
+        const modalCreatePoll = document.getElementById('modal-create-poll');
+        
+        document.getElementById('btn-create-poll').addEventListener('click', () => {
+            modalCreatePoll.style.display = 'flex';
+        });
+        
+        document.getElementById('btn-cancel-poll').addEventListener('click', () => {
+            modalCreatePoll.style.display = 'none';
+        });
+
+        document.getElementById('btn-submit-poll').addEventListener('click', () => {
+            const q = document.getElementById('poll-q').value.trim();
+            const a = document.getElementById('poll-opt1').value.trim();
+            const b = document.getElementById('poll-opt2').value.trim();
+            
+            if(!q || !a || !b) return alert('Please fill in the question and all options.');
+
+            const pollData = {
+                id: Date.now().toString(),
+                q: q,
+                options: [
+                    { text: a, votes: 0 },
+                    { text: b, votes: 0 }
+                ]
+            };
+            
+            socket.emit('launch_poll', pollData);
+            modalCreatePoll.style.display = 'none';
+        });
+
+        document.getElementById('btn-close-poll').addEventListener('click', () => {
+            document.getElementById('active-poll-container').style.display = 'none';
+            if(isInstructorCheck) {
+                socket.emit('close_poll');
+            }
+        });
+
+        let currentPollId = null;
+        let hasVoted = false;
+
+        function showPoll(pollData) {
+            if(!pollData) {
+                document.getElementById('active-poll-container').style.display = 'none';
+                return;
+            }
+            
+            if (pollData.id !== currentPollId) {
+                currentPollId = pollData.id;
+                hasVoted = false; // Reset vote status for new poll
+            }
+
+            document.getElementById('active-poll-container').style.display = 'block';
+            document.getElementById('poll-display-q').textContent = pollData.q;
+            
+            const container = document.getElementById('poll-options-container');
+            container.innerHTML = '';
+            
+            const totalVotes = pollData.options.reduce((sum, opt) => sum + opt.votes, 0);
+
+            pollData.options.forEach((opt, index) => {
+                const percent = totalVotes === 0 ? 0 : Math.round((opt.votes / totalVotes) * 100);
+                
+                const btn = document.createElement('button');
+                btn.style = `position: relative; padding: 0.75rem 1rem; text-align: left; border: 1px solid var(--border-color); background: var(--bg-color); border-radius: 0.5rem; cursor: pointer; color: var(--text-color); overflow: hidden; font-weight: 500; font-size: 0.95rem;`;
+                
+                let barHtml = '';
+                if (hasVoted || isInstructorCheck) {
+                    barHtml = `<div style="position: absolute; top: 0; left: 0; bottom: 0; width: ${percent}%; background: rgba(37, 99, 235, 0.2); z-index: 1; transition: width 0.3s ease;"></div>`;
+                    btn.innerHTML = `${barHtml}<span style="position: relative; z-index: 2; display: flex; justify-content: space-between;"><span>${opt.text}</span> <span style="font-weight: bold; color: var(--primary-color);">${percent}%</span></span>`;
+                    btn.disabled = true;
+                    if(hasVoted) btn.style.cursor = 'default';
+                } else {
+                    btn.innerHTML = `<span style="position: relative; z-index: 2;">${opt.text}</span>`;
+                    btn.onclick = () => votePoll(index);
+                    btn.onmouseover = () => btn.style.background = 'var(--border-color)';
+                    btn.onmouseout = () => btn.style.background = 'var(--bg-color)';
+                }
+                
+                container.appendChild(btn);
+            });
+        }
+
+        function votePoll(optionIndex) {
+            if(hasVoted) return;
+            hasVoted = true;
+            
+            socket.emit('vote_poll', optionIndex);
+            
+            // Optimistic UI update
+            const container = document.getElementById('poll-options-container');
+            const btns = container.querySelectorAll('button');
+            btns.forEach(b => {
+                b.disabled = true;
+                b.style.cursor = 'default';
+            });
+        }
+
+
+    </script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrix - Advanced EdTech Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+
+<body class="light-mode">
+
+    <!-- Navbar Section -->
+    <nav class="navbar">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img
+                src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo"
+                style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <ul class="nav-links">
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="login.html" class="login-btn">Log In</a>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <!-- Pure CSS Animated Background -->
+        <div class="css-background">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="badge">🚀 The Future of Learning</div>
+            <h1>
+                Unlock Your Potential with <br />
+                <span class="gradient-text">SkillTrix Platform</span>
+            </h1>
+            <p class="subtitle">
+                Join thousands of students learning production-grade skills. Earn verifiable QR certificates and climb
+                the exclusive leaderboard.
+            </p>
+            <div class="hero-buttons">
+                <a href="courses.html" class="btn-primary">Explore Courses</a>
+                <a href="#demo" class="btn-secondary">
+                    <span class="play-icon">▶</span> Watch Demo
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Premium Courses</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10k+</h3>
+                    <p>Active Students</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Verified Certs</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4.9/5</h3>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Courses Section -->
+    <section class="courses-section" id="courses">
+        <div class="section-header">
+            <div>
+                <h2>Trending Masterclasses</h2>
+                <p>Learn from industry experts and build real-world projects.</p>
+            </div>
+            <a href="courses.html" class="view-all">View All Courses →</a>
+        </div>
+
+        <div class="courses-grid" id="home-courses-grid">
+            <!-- Loaded dynamically via JS -->
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-header center">
+            <h2>Why Choose SkillTrix?</h2>
+            <p>Our platform is designed to give you the best learning experience.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Expert Instructors</h3>
+                <p>Learn from industry professionals with years of real-world experience.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📜</div>
+                <h3>Verifiable Certificates</h3>
+                <p>Every certificate comes with a unique QR code for instant employer verification.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Hands-on Projects</h3>
+                <p>Build real-world applications to add to your portfolio.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Leaderboard Ranking</h3>
+                <p>Compete with peers globally and climb to the Platinum rank.</p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact" style="padding: 5rem 5%; background-color: var(--card-bg);">
+        <div class="section-header center">
+            <h2>Get in Touch</h2>
+            <p>Have any questions? We'd love to hear from you.</p>
+        </div>
+        <div
+            style="max-width: 600px; margin: 3rem auto 0; background-color: var(--bg-color); padding: 2.5rem; border-radius: 1.5rem; border: 1px solid var(--border-color);">
+            <form onsubmit="event.preventDefault(); alert('Message sent!');">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Name</label>
+                    <input type="text" required
+                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color);">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email</label>
+                    <input type="email" required
+                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color);">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Message</label>
+                    <textarea rows="4" required
+                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color); resize: vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Send
+                    Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>SkillTrix</h3>
+                <p>Empowering learners with production-grade skills and verifiable certificates.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="courses.html">Browse Courses</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="verify-certificate.html">Verify Certificate</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#features">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="javascript:void(0);">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-subscribe">
+                <h4>Subscribe</h4>
+                <p>Get the latest updates on new courses.</p>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Email address">
+                    <button>Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SkillTrix Platform. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Custom Logic Scripts -->
+    <script src="../scripts/darkmode.js"></script>
+    <script src="../scripts/courses.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderUserCoursesGrid('home-courses-grid');
+        });
+    </script>
+</body>
+
+</html>

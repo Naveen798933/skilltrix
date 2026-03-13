@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .cert-container {
+            max-width: 900px;
+            margin: 100px auto 2rem;
+            text-align: center;
+        }
+        .cert-preview {
+            background-color: white;
+            color: #0F172A;
+            padding: 4rem;
+            border: 10px solid var(--primary-color);
+            border-radius: 1rem;
+            position: relative;
+            margin-bottom: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .cert-title {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .cert-body {
+            font-size: 1.25rem;
+            line-height: 2;
+        }
+        .cert-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .cert-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 2px solid #E2E8F0;
+            padding-top: 2rem;
+        }
+        .cert-signature {
+            text-align: center;
+        }
+        .cert-qr {
+            width: 100px;
+            height: 100px;
+            background-color: #E2E8F0; /* placeholder */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar" style="position: fixed;">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="dashboard.html" class="login-btn">Dashboard</a>
+        </div>
+    </nav>
+    <div class="cert-container">
+        <h1 style="font-size: 2.5rem; margin-bottom: 2rem;">Congratulations! 🎉</h1>
+        
+        <div class="cert-preview">
+            <div class="cert-title">Certificate of Completion</div>
+            <div class="cert-body">
+                This is to proudly certify that
+                <div class="cert-name" id="cert-student-name">Student Name</div>
+                has successfully completed the course
+                <div id="cert-course-name" style="font-size: 1.5rem; font-weight: 600; margin: 0.5rem 0;">Course Name</div>
+                with a grade of <strong id="cert-grade" style="color: #F59E0B;">--% (-- Rank)</strong>
+            </div>
+            
+            <div class="cert-details">
+                <div class="cert-signature">
+                    <div id="cert-instructor-sign" style="font-family: 'Brush Script MT', cursive; font-size: 2rem; color: var(--primary-color);">Instructor Signature</div>
+                    <div style="font-size: 0.875rem; color: #64748B;">Lead Instructor</div>
+                </div>
+                <div class="cert-qr">
+                    QR CODE<br>HERE
+                </div>
+            </div>
+            <div style="position: absolute; bottom: 10px; right: 20px; font-size: 0.75rem; color: #94A3B8;">
+                ID: <span id="cert-id-text">CERT-XXXXXXXX</span>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 1rem;">
+            <button class="btn-primary" style="padding: 1rem 2rem;">Download PDF</button>
+            <a href="javascript:void(0);" class="btn-secondary" style="padding: 1rem 2rem;">Share on LinkedIn</a>
+        </div>
+    </div>
+    <script src="../scripts/darkmode.js"></script>
+</body>
+</html>
+
+
+
+
+

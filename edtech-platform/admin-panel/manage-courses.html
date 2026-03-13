@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Courses - SkillTrix Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../frontend/styles/main.css">
+    <style>
+        .admin-layout { display: flex; min-height: 100vh; }
+        .admin-sidebar { width: 250px; background-color: var(--darker); color: white; padding: 2rem 0; display: flex; flex-direction: column; }
+        .admin-sidebar .logo { text-align: center; margin-bottom: 2rem; color: white !important; font-weight: bold; font-size: 1.5rem; }
+        .admin-nav .admin-link { padding: 1rem 2rem; display: block; color: #94A3B8; font-weight: 500; transition: all 0.2s; border-left: 4px solid transparent; }
+        .admin-nav .admin-link:hover, .admin-nav .admin-link.active { background-color: rgba(255, 255, 255, 0.05); color: white; border-left-color: var(--primary-color); }
+        .admin-content { flex: 1; padding: 2rem 5%; background-color: var(--bg-color); }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        table { width: 100%; border-collapse: collapse; background-color: var(--card-bg); border-radius: 0.5rem; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { background-color: rgba(0,0,0,0.02); color: var(--text-muted); font-weight: 600; }
+        .action-btns button { padding: 0.25rem 0.5rem; border-radius: 0.25rem; border: none; cursor: pointer; margin-right: 0.5rem; font-weight: 600; }
+        .btn-edit { background-color: var(--primary-color); color: white; }
+        .btn-delete { background-color: #E11D48; color: white; }
+    </style>
+</head>
+<body class="light-mode">
+    <div class="admin-layout">
+        <aside class="admin-sidebar" style="background-color: #0F172A;">
+            <div class="logo" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 80px; width: auto; mix-blend-mode: multiply;"><span style="font-size: 1.2rem; margin-top: -10px;">Admin</span></div>
+            <nav class="admin-nav">
+                <a href="admin-dashboard.html" class="admin-link">Dashboard</a>
+                <a href="manage-courses.html" class="admin-link active">Courses</a>
+                <a href="students.html" class="admin-link">Students</a>
+                <a href="certificates.html" class="admin-link">Certificates</a>
+                <a href="payments.html" class="admin-link">Payments</a>
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <h1>Manage Courses</h1>
+                <a href="add-course.html" class="btn-primary" style="padding: 0.75rem 1.5rem;">+ Create New Course</a>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Title</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Enrolled</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-courses-tbody">
+                    <!-- Loaded dynamically via JS -->
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <script src="../frontend/scripts/darkmode.js"></script>
+    <script src="../frontend/scripts/courses.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAdminCoursesTable('admin-courses-tbody');
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .leaderboard-container {
+            max-width: 800px;
+            margin: 100px auto 2rem;
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .leaderboard-item:last-child { border-bottom: none; }
+        .rank-badge {
+            width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;
+        }
+        .rank-1 { background-color: #FBBF24; box-shadow: 0 0 15px rgba(251, 191, 36, 0.5); }
+        .rank-2 { background-color: #94A3B8; }
+        .rank-3 { background-color: #B45309; }
+        .rank-other { background-color: var(--border-color); color: var(--text-color); }
+        .student-info { display: flex; align-items: center; gap: 1rem; flex: 1; margin-left: 1.5rem; }
+        .student-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; }
+        .score { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); }
+        .rank-tier { padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 700; background: rgba(79,70,229,0.1); color: var(--primary-color); }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar" style="position: fixed;">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="dashboard.html" class="login-btn">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="leaderboard-container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Global Leaderboard 🏆</h1>
+            <p style="color: var(--text-muted);">Top performing students on SkillTrix</p>
+        </div>
+
+        <div id="leaderboard-container">
+            <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                Leaderboard empty. Start learning to rank up!
+            </div>
+        </div>
+    </div>
+    </div>
+    <script src="../scripts/darkmode.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+        // Must match your auth.js credentials
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhYH0N6UugoUSZ0gEMcAKMch2NArZnQCI",
+            authDomain: "skilltrix-afc26.firebaseapp.com",
+            projectId: "skilltrix-afc26",
+            storageBucket: "skilltrix-afc26.firebasestorage.app",
+            messagingSenderId: "896452754860", 
+            appId: "1:896452754860:web:961d49f8323ed89f20ce09"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const leaderboardContainer = document.getElementById('leaderboard-container');
+
+        // Query top 20 students by score
+        const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(20));
+
+        onSnapshot(q, (snapshot) => {
+            if (snapshot.empty) {
+                leaderboardContainer.innerHTML = '<div style="text-align: center; padding: 3rem; color: var(--text-muted);">Leaderboard empty. Start learning to rank up!</div>';
+                return;
+            }
+
+            leaderboardContainer.innerHTML = '';
+            let rank = 1;
+
+            snapshot.forEach((doc) => {
+                const student = doc.data();
+                
+                // Styling based on rank
+                let medal = rank;
+                let bgStyle = "background-color: var(--card-bg);";
+                if (rank === 1) { medal = '🥇'; bgStyle = "background: linear-gradient(to right, rgba(251, 191, 36, 0.1), var(--card-bg)); border-left: 4px solid #FBBF24;"; }
+                if (rank === 2) { medal = '🥈'; bgStyle = "background: linear-gradient(to right, rgba(148, 163, 184, 0.1), var(--card-bg)); border-left: 4px solid #94A3B8;"; }
+                if (rank === 3) { medal = '🥉'; bgStyle = "background: linear-gradient(to right, rgba(180, 83, 9, 0.1), var(--card-bg)); border-left: 4px solid #B45309;"; }
+
+                const row = document.createElement('div');
+                row.style.cssText = `${bgStyle} display: flex; align-items: center; justify-content: space-between; padding: 1.5rem; border-radius: 1rem; margin-bottom: 1rem; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.2s;`;
+                row.onmouseover = () => row.style.transform = 'translateY(-2px)';
+                row.onmouseout = () => row.style.transform = 'translateY(0)';
+
+                const isOnline = window.isUserOnline && window.isUserOnline(student.name);
+                const dotHtml = `<span class="online-dot" style="display: ${isOnline ? 'block' : 'none'}; position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px; background: #10B981; border: 2px solid var(--card-bg); border-radius: 50%; box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);"></span>`;
+
+                row.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <span style="font-size: 1.5rem; font-weight: bold; color: var(--text-muted); width: 30px;">${medal}</span>
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; position: relative;">
+                            ${student.name.substring(0, 2).toUpperCase()}
+                            ${dotHtml}
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.1rem;" class="student-name-val">${student.name}</h3>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">${student.coursesCompleted || 0} Courses Completed</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">${student.score}</span>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Total Points</p>
+                    </div>
+                `;
+                leaderboardContainer.appendChild(row);
+                rank++;
+            });
+        }, (error) => {
+            console.error("Leaderboard Error:", error);
+            leaderboardContainer.innerHTML = '<div style="text-align: center; color: #E11D48; padding: 2rem;">Could not load leaderboard. Check Firebase rules.</div>';
+        });
+
+        // Dynamic presence update without reloading
+        document.addEventListener('presence_updated', () => {
+            const rows = document.querySelectorAll('.student-name-val');
+            rows.forEach(nameEl => {
+                const name = nameEl.textContent;
+                const isOnline = window.isUserOnline(name);
+                const dot = nameEl.parentElement.previousElementSibling.querySelector('.online-dot');
+                if (dot) {
+                    dot.style.display = isOnline ? 'block' : 'none';
+                }
+            });
+        });
+    </script>
+    <script type="module" src="../scripts/presence.js"></script>
+</body>
+</html>
+
+
+
+
+

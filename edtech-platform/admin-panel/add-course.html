@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course - SkillTrix Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../frontend/styles/main.css">
+    <style>
+        .admin-layout { display: flex; min-height: 100vh; }
+        .admin-sidebar { width: 250px; background-color: var(--darker); color: white; padding: 2rem 0; display: flex; flex-direction: column; }
+        .admin-sidebar .logo { text-align: center; margin-bottom: 2rem; color: white !important; font-weight: bold; font-size: 1.5rem; }
+        .admin-nav .admin-link { padding: 1rem 2rem; display: block; color: #94A3B8; font-weight: 500; transition: all 0.2s; border-left: 4px solid transparent; }
+        .admin-nav .admin-link:hover, .admin-nav .admin-link.active { background-color: rgba(255, 255, 255, 0.05); color: white; border-left-color: var(--primary-color); }
+        .admin-content { flex: 1; padding: 2rem 5%; background-color: var(--bg-color); }
+        
+        .form-container { background-color: var(--card-bg); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); max-width: 800px; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color); font-family: 'Inter', sans-serif; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .btn-submit { background-color: var(--primary-color); color: white; border: none; padding: 1rem 2rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 1rem; }
+        .btn-submit:hover { background-color: var(--primary-hover); }
+        
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #10B981; color: white; padding: 1rem 2rem; border-radius: 0.5rem; font-weight: 600; display: none; opacity: 0; transition: opacity 0.3s; }
+        .toast.show { display: block; opacity: 1; }
+    </style>
+</head>
+<body class="light-mode">
+    <div class="admin-layout">
+        <aside class="admin-sidebar" style="background-color: #0F172A;">
+            <div class="logo" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 80px; width: auto; mix-blend-mode: multiply;"><span style="font-size: 1.2rem; margin-top: -10px;">Admin</span></div>
+            <nav class="admin-nav">
+                <a href="admin-dashboard.html" class="admin-link">Dashboard</a>
+                <a href="manage-courses.html" class="admin-link active">Courses</a>
+                <a href="students.html" class="admin-link">Students</a>
+                <a href="certificates.html" class="admin-link">Certificates</a>
+                <a href="payments.html" class="admin-link">Payments</a>
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+            <h1 style="margin-bottom: 2rem;">Create New Course</h1>
+            
+            <div class="form-container">
+                <form id="addCourseForm">
+                    <div class="form-group">
+                        <label>Course Title</label>
+                        <input type="text" id="courseTitle" placeholder="e.g. Advanced AI Programming" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Course Description</label>
+                        <textarea id="courseDesc" rows="4" placeholder="Brief explanation of the course..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="courseCategory" required>
+                                <option value="Web Dev">Web Development</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Mobile Dev">Mobile Development</option>
+                                <option value="Design">UI/UX Design</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (₹)</label>
+                            <input type="number" id="coursePrice" placeholder="e.g. 1999" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Instructor Name</label>
+                            <input type="text" id="courseInstructor" placeholder="e.g. Dr. Sarah" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Thumbnail Style</label>
+                            <select id="courseTheme">
+                                <option value="bg-indigo">Indigo Theme</option>
+                                <option value="bg-emerald">Emerald Theme</option>
+                                <option value="bg-rose">Rose Theme</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Publish Course</button>
+                    <button type="button" onclick="window.location.href='manage-courses.html'" style="margin-left: 1rem; padding: 1rem 2rem; background: transparent; border: 1px solid var(--border-color); color: var(--text-color); cursor: pointer; border-radius: 0.5rem;">Cancel</button>
+                </form>
+            </div>
+            
+            <div id="toast" class="toast">✅ Course published successfully!</div>
+        </main>
+    </div>
+    <script src="../frontend/scripts/darkmode.js"></script>
+    <script src="admin-js/add-course.js"></script>
+</body>
+</html>
+
+
+
+
+

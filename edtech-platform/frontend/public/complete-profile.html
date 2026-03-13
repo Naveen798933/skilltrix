@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #E0E7FF 100%);
+        }
+        .dark-mode .auth-container {
+            background: linear-gradient(135deg, var(--bg-color) 0%, #1E1B4B 100%);
+        }
+        .auth-card {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            z-index: 10;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .auth-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .auth-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .submit-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    
+    <div class="auth-container">
+        <!-- Floating CSS Blobs -->
+        <div class="css-background">
+            <div class="blob blob-2" style="width: 300px; height: 300px;"></div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Almost there! 🎉</h1>
+                <p>Welcome, <strong id="greeting-name">Student</strong>. We just need one more detail to complete your SkillTrix profile.</p>
+            </div>
+
+            <form id="completion-form">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+91 98765 43210" required pattern="[+0-9 ]{10,15}" title="Please enter a valid phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="refcode">Referral Code (Optional)</label>
+                    <input type="text" id="refcode" placeholder="e.g. NAXXX90" style="text-transform: uppercase;">
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: flex; gap: 0.5rem; align-items: center; font-weight: normal; font-size: 0.875rem;">
+                        <input type="checkbox" required>
+                        I want to receive WhatsApp updates about live classes and certificates.
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="finish-btn">Complete Registration</button>
+            </form>
+        </div>
+    </div>
+    <script src="../scripts/darkmode.js"></script>
+    <script type="module" src="../scripts/auth.js"></script>
+</body>
+</html>

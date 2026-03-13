@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Player - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .player-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+        .video-content {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .video-container {
+            width: 100%;
+            background-color: black;
+            aspect-ratio: 16/9;
+            border-radius: 1rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        .course-details h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .course-nav {
+            width: 350px;
+            background-color: var(--card-bg);
+            border-left: 1px solid var(--border-color);
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+            position: fixed;
+            right: 0;
+            padding: 1.5rem;
+        }
+        .module {
+            margin-bottom: 1.5rem;
+        }
+        .module h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .lesson {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .lesson:hover {
+            background-color: var(--border-color);
+        }
+        .lesson.active {
+            background-color: rgba(79, 70, 229, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .lesson.completed .check {
+            color: #10B981;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar" style="position: fixed;">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="dashboard.html" class="login-btn">Dashboard</a>
+        </div>
+    </nav>
+    <div class="player-layout">
+        <div class="video-content" style="margin-right: 350px;">
+            <div class="video-container">
+                [ Video Player Placeholder ]
+            </div>
+            <div class="course-details">
+                <h1 id="player-course-title">Course Title</h1>
+                <p id="player-course-desc" style="color: var(--text-muted); margin-bottom: 1rem;">Course description will appear here.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn-primary" disabled>Mark as Completed</button>
+                    <button class="btn-secondary" disabled>Download PDF Notes</button>
+                </div>
+            </div>
+
+            <!-- Productivity Tools -->
+            <div style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <!-- Pomodoro Timer -->
+                <div class="pomodoro-box" style="background: var(--card-bg); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--border-color); text-align: center;">
+                    <h3 style="margin-bottom: 1rem;">🍅 Focus Timer</h3>
+                    <div id="pomodoro-display" style="font-size: 2.5rem; font-weight: bold; font-family: monospace; color: var(--primary-color); margin-bottom: 1rem;">25:00</div>
+                    <div style="display: flex; gap: 0.5rem; justify-content: center;">
+                        <button id="pomodoro-start" class="btn-primary" style="padding: 0.5rem 1rem;">Start</button>
+                        <button id="pomodoro-reset" class="btn-secondary" style="padding: 0.5rem 1rem;">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Personal Notes -->
+                <div class="notes-box" style="background: var(--card-bg); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--border-color);">
+                    <h3 style="margin-bottom: 1rem;">📝 Personal Notes</h3>
+                    <textarea id="student-notes" placeholder="Jot down important points here..." style="width: 100%; height: 100px; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--bg-color); color: var(--text-color); resize: none;"></textarea>
+                    <button id="save-notes-btn" class="btn-secondary" style="margin-top: 0.5rem; width: 100%; padding: 0.5rem;">Save Notes</button>
+                </div>
+            </div>
+        </div>
+        <aside class="course-nav">
+            <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem;">Course Content</h2>
+            <div id="course-modules-container">
+                <div style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                    Curriculum not available.
+                </div>
+            </div>
+            <div class="module" style="margin-top: 2rem;">
+                <a href="quiz.html" class="btn-primary" style="display: block; text-align: center; width: 100%;">Take Final Quiz</a>
+                <p style="text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Complete all lessons to unlock</p>
+            </div>
+        </aside>
+    </div>
+    </div>
+    <script src="../scripts/darkmode.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhYH0N6UugoUSZ0gEMcAKMch2NArZnQCI",
+            authDomain: "skilltrix-afc26.firebaseapp.com",
+            projectId: "skilltrix-afc26",
+            storageBucket: "skilltrix-afc26.firebasestorage.app",
+            messagingSenderId: "896452754860", 
+            appId: "1:896452754860:web:961d49f8323ed89f20ce09"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userStr = localStorage.getItem('skilltrix_user');
+            if(!userStr) return;
+            const user = JSON.parse(userStr);
+
+            // Mock Course Tracking logic
+            const courseId = "course_1_lesson_1"; // Mock ID for demo
+            const progressRef = doc(db, "student_progress", `${user.uid}_${courseId}`);
+
+            const videoPlayer = document.getElementById('main-video');
+            if(videoPlayer) {
+                // 1. Fetch resume time
+                try {
+                    const snap = await getDoc(progressRef);
+                    if(snap.exists()) {
+                        const savedTime = snap.data().timestamp;
+                        if(savedTime > 0) {
+                            videoPlayer.currentTime = savedTime;
+                            console.log("Resuming from", savedTime);
+                        }
+                    }
+                } catch(e) {}
+
+                // 2. Real-time Save (Throttle to every 5 seconds to save reads/writes)
+                let lastSave = 0;
+                videoPlayer.addEventListener('timeupdate', async () => {
+                    const current = videoPlayer.currentTime;
+                    if (current - lastSave > 5) {
+                        lastSave = current;
+                        try {
+                            await setDoc(progressRef, {
+                                uid: user.uid,
+                                courseId: courseId,
+                                timestamp: current,
+                                lastUpdated: new Date()
+                            }, { merge: true });
+                        } catch(e) {}
+                    }
+                });
+            }
+            
+            // Pomodoro Logic
+            let pomodoroTimer = null;
+            let pomodoroTimeLeft = 25 * 60;
+            let pomodoroRunning = false;
+            const pomDisplay = document.getElementById('pomodoro-display');
+            const pomStart = document.getElementById('pomodoro-start');
+            const pomReset = document.getElementById('pomodoro-reset');
+
+            function updatePomDisplay() {
+                const m = Math.floor(pomodoroTimeLeft / 60).toString().padStart(2, '0');
+                const s = (pomodoroTimeLeft % 60).toString().padStart(2, '0');
+                pomDisplay.textContent = `${m}:${s}`;
+            }
+
+            if(pomStart && pomReset) {
+                pomStart.addEventListener('click', () => {
+                    if(pomodoroRunning) {
+                        clearInterval(pomodoroTimer);
+                        pomStart.textContent = 'Start';
+                        pomodoroRunning = false;
+                    } else {
+                        pomStart.textContent = 'Pause';
+                        pomodoroRunning = true;
+                        pomodoroTimer = setInterval(() => {
+                            if(pomodoroTimeLeft > 0) {
+                                pomodoroTimeLeft--;
+                                updatePomDisplay();
+                            } else {
+                                clearInterval(pomodoroTimer);
+                                pomStart.textContent = 'Start';
+                                pomodoroRunning = false;
+                                alert('Pomodoro completed! Take a 5 minute break.');
+                            }
+                        }, 1000);
+                    }
+                });
+
+                pomReset.addEventListener('click', () => {
+                    clearInterval(pomodoroTimer);
+                    pomodoroRunning = false;
+                    pomStart.textContent = 'Start';
+                    pomodoroTimeLeft = 25 * 60;
+                    updatePomDisplay();
+                });
+            }
+
+            // Notes Logic
+            const notesTextarea = document.getElementById('student-notes');
+            const saveNotesBtn = document.getElementById('save-notes-btn');
+            
+            if(notesTextarea && saveNotesBtn) {
+                // Load existing notes for this course from LocalStorage
+                const storedNotes = localStorage.getItem(`notes_${user.uid}_${courseId}`);
+                if(storedNotes) {
+                    notesTextarea.value = storedNotes;
+                }
+
+                saveNotesBtn.addEventListener('click', () => {
+                    localStorage.setItem(`notes_${user.uid}_${courseId}`, notesTextarea.value);
+                    saveNotesBtn.textContent = 'Saved!';
+                    setTimeout(() => { saveNotesBtn.textContent = 'Save Notes'; }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

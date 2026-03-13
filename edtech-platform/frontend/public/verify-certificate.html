@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .verify-container {
+            max-width: 600px;
+            margin: 100px auto 2rem;
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .verify-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.125rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            outline: none;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+        .verify-input:focus { border-color: var(--primary-color); }
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            display: none; /* hidden by default */
+        }
+        .result-success { background-color: rgba(16, 185, 129, 0.1); border: 1px solid #10B981; color: #10B981; display: block; }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar" style="position: fixed;">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="index.html" class="login-btn">Home</a>
+        </div>
+    </nav>
+
+    <div class="verify-container">
+        <h1 style="font-size: 2rem; margin-bottom: 1rem;">Verify Certificate 📜</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Enter the unique Certificate ID to verify authenticity.</p>
+        
+        <input type="text" class="verify-input" placeholder="e.g. CERT-2026-WD-10045" value="CERT-2026-WD-10045">
+        <button class="btn-primary" style="width: 100%;">Verify Now</button>
+
+        <!-- Mock Result for Demo purposes -->
+        <div class="result-box result-success">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">✅ Authenticity Verified</h3>
+            <p style="font-size: 0.9rem; color: var(--text-color); text-align: left; margin-top: 1rem; line-height: 1.5;">
+                <strong>Student Name:</strong> <span id="verify-student-name">--</span><br>
+                <strong>Course:</strong> <span id="verify-course-name">--</span><br>
+                <strong>Score:</strong> 92% (Platinum Rank)<br>
+                <strong>Issue Date:</strong> March 12, 2026<br>
+            </p>
+        </div>
+    </div>
+    <script src="../scripts/darkmode.js"></script>
+</body>
+</html>
+
+
+
+
+

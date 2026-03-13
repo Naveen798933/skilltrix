@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .result-container {
+            max-width: 600px;
+            margin: 120px auto 2rem;
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid #10B981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #10B981;
+        }
+        
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar" style="position: fixed;">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="dashboard.html" class="login-btn">Dashboard</a>
+        </div>
+    </nav>
+    
+    <div class="result-container">
+        <h1 style="font-size: 2rem; margin-bottom: 1rem;">Quiz Completed! 🎉</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">You have successfully finished the Full-Stack React & Node Final Quiz.</p>
+        
+        <div class="score-circle">
+            80%
+        </div>
+        
+        <h2 style="color: #10B981; margin-bottom: 0.5rem;">Passed</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">You scored higher than the 40% threshold requirement.</p>
+        
+        <div class="result-actions">
+            <a href="certificate.html" class="btn-primary" style="padding: 1rem;">View Your Certificate &rarr;</a>
+            <a href="dashboard.html" class="btn-secondary" style="padding: 1rem;">Return to Dashboard</a>
+        </div>
+    </div>
+    <script src="../scripts/darkmode.js"></script>
+</body>
+</html>

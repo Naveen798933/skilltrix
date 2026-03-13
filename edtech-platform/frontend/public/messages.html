@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direct Messages - SkillTrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .msg-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+        
+        /* Contacts Sidebar */
+        .contacts-sidebar {
+            width: 320px;
+            background-color: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+            height: calc(100vh - 70px);
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .contacts-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contacts-header h2 { font-size: 1.25rem; }
+        
+        .contact-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .contact-item:hover { background: var(--bg-color); border-color: var(--border-color); }
+        .contact-item.active { background: rgba(79, 70, 229, 0.1); border-color: rgba(79, 70, 229, 0.3); }
+        
+        .contact-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .online-dot {
+            position: absolute;
+            bottom: 0px;
+            right: 0px;
+            width: 12px;
+            height: 12px;
+            background: #10B981;
+            border: 2px solid var(--card-bg);
+            border-radius: 50%;
+            display: none;
+        }
+        
+        .contact-info { flex: 1; overflow: hidden; }
+        .contact-name { font-weight: bold; font-size: 1rem; margin-bottom: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-color); }
+        .contact-status { font-size: 0.8rem; color: var(--text-muted); }
+        
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            margin-left: 320px;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-color);
+            height: calc(100vh - 70px);
+        }
+        
+        .chat-header {
+            padding: 1.5rem 2rem;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        #current-chat-name { font-size: 1.25rem; font-weight: bold; }
+        #current-chat-status { font-size: 0.85rem; color: #10B981; font-weight: 500; }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .msg-bubble {
+            max-width: 60%;
+            padding: 1rem 1.25rem;
+            border-radius: 1rem;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .msg-bubble.received {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.25rem;
+        }
+        
+        .msg-bubble.sent {
+            background: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0.25rem;
+        }
+        
+        .msg-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            text-align: right;
+            display: block;
+        }
+        
+        .chat-input-area {
+            padding: 1.5rem 2rem;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .chat-input-area input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        
+        .chat-input-area button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 2rem;
+            padding: 0 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        
+        .chat-input-area button:hover { opacity: 0.9; }
+        
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar" style="position: fixed;">
+        <a href="index.html" class="logo" style="display: flex; align-items: center;"><img src="https://i.ibb.co/gLZ9CqKV/47874-removebg-preview.png" alt="SkillTrix Logo" style="height: 45px; width: auto; mix-blend-mode: multiply;"></a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+            <a href="dashboard.html" class="login-btn">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="msg-layout">
+        <!-- Contacts -->
+        <aside class="contacts-sidebar">
+            <div class="contacts-header">
+                <h2>Study Groups</h2>
+                <button style="background:none; border:none; cursor:pointer; font-size:1.5rem;">+</button>
+            </div>
+            <div class="contact-list" id="contact-list">
+                <!-- Contacts rendered by JS -->
+            </div>
+        </aside>
+
+        <!-- Chat Area -->
+        <main class="chat-area" id="chat-area" style="display: none;">
+            <div class="chat-header">
+                <div class="contact-avatar" id="chat-header-avatar"></div>
+                <div>
+                    <div id="current-chat-name">Select a contact</div>
+                    <div id="current-chat-status"></div>
+                </div>
+            </div>
+            <div class="chat-messages" id="chat-messages-container">
+                <!-- Messages go here -->
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your message here...">
+                <button id="chat-send-btn">Send</button>
+            </div>
+        </main>
+        
+        <main class="chat-area" id="empty-state">
+            <div class="empty-state">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">💬</div>
+                <h2>Your Messages</h2>
+                <p>Select a contact from the sidebar to start chatting.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="../scripts/darkmode.js"></script>
+    <script src="../scripts/presence.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        // --- CHAT APP LOGIC ---
+        
+        // 1. Setup Current User
+        const userStr = localStorage.getItem('skilltrix_user');
+        let currentUser = { name: "Guest User", uid: "guest_" + Date.now() };
+        if(userStr) currentUser = JSON.parse(userStr);
+        const myUid = currentUser.uid || currentUser.email || currentUser.name;
+
+        // --- WebSocket Setup ---
+        const socket = io("http://localhost:5000", { reconnectionAttempts: 3 });
+        socket.emit('user_join', currentUser);
+
+        // 2. Setup Contacts (Mix of mock users and real online users)
+        let activeChatId = null;
+        let contacts = [
+            { id: 'admin1', name: 'System Admin', role: 'Instructor' },
+            { id: 'student1', name: 'Alex Johnson', role: 'Student' },
+            { id: 'student2', name: 'Priya Sharma', role: 'Student' }
+        ];
+
+        // Merge online users into contacts
+        const onlineRaw = localStorage.getItem('online_users');
+        if(onlineRaw) {
+            try {
+                const online = JSON.parse(onlineRaw);
+                for(let key in online) {
+                    if(key !== myUid && !contacts.find(c => c.id === key)) {
+                        contacts.push({ id: key, name: online[key].name, role: 'Online User' });
+                    }
+                }
+            } catch(e){}
+        }
+
+        const contactListEl = document.getElementById('contact-list');
+        const chatAreaEl = document.getElementById('chat-area');
+        const emptyStateEl = document.getElementById('empty-state');
+        const messagesContainer = document.getElementById('chat-messages-container');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('chat-send-btn');
+
+        // 3. Render Contacts
+        function renderContacts() {
+            contactListEl.innerHTML = '';
+            contacts.forEach(contact => {
+                const isOnline = window.isUserOnline && window.isUserOnline(contact.name);
+                
+                const div = document.createElement('div');
+                div.className = `contact-item ${activeChatId === contact.id ? 'active' : ''}`;
+                div.onclick = () => openChat(contact);
+                
+                div.innerHTML = `
+                    <div class="contact-avatar">
+                        ${contact.name.substring(0,2).toUpperCase()}
+                        <div class="online-dot" style="display: ${isOnline ? 'block' : 'none'}"></div>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-name">${contact.name}</div>
+                        <div class="contact-status">${isOnline ? 'Online' : contact.role}</div>
+                    </div>
+                `;
+                contactListEl.appendChild(div);
+            });
+        }
+
+        renderContacts();
+
+        // Listen for presence updates to re-render dots
+        document.addEventListener('presence_updated', renderContacts);
+
+        // 4. Open Chat
+        function openChat(contact) {
+            activeChatId = contact.id;
+            renderContacts(); // update active class
+            
+            emptyStateEl.style.display = 'none';
+            chatAreaEl.style.display = 'flex';
+            
+            document.getElementById('current-chat-name').textContent = contact.name;
+            document.getElementById('chat-header-avatar').textContent = contact.name.substring(0,2).toUpperCase();
+            
+            const isOnline = window.isUserOnline && window.isUserOnline(contact.name);
+            document.getElementById('current-chat-status').textContent = isOnline ? 'Online now' : contact.role;
+            document.getElementById('current-chat-status').style.color = isOnline ? '#10B981' : 'var(--text-muted)';
+            
+            loadMessages();
+        }
+
+        // 5. Message Handling
+        function getChatKey() {
+            // Sort UIDs so both users use the same key for 1-on-1 chat
+            return "chat_" + [myUid, activeChatId].sort().join('_');
+        }
+
+        function loadMessages() {
+            messagesContainer.innerHTML = '';
+            const key = getChatKey();
+            const msgsRaw = localStorage.getItem(key);
+            if(msgsRaw) {
+                try {
+                    const msgs = JSON.parse(msgsRaw);
+                    msgs.forEach(msg => {
+                        const isMine = msg.senderId === myUid;
+                        addMessageToUI(msg.text, isMine, msg.time);
+                    });
+                } catch(e){}
+            } else {
+                // Mock initial message
+                addMessageToUI("Say hi to start the conversation!", false, Date.now());
+            }
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function addMessageToUI(text, isMine, timeStr) {
+            const div = document.createElement('div');
+            div.className = `msg-bubble ${isMine ? 'sent' : 'received'}`;
+            
+            const t = new Date(timeStr);
+            const timeFormatted = t.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+            div.innerHTML = `
+                <div>${text}</div>
+                <span class="msg-time">${timeFormatted}</span>
+            `;
+            messagesContainer.appendChild(div);
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if(!text || !activeChatId) return;
+
+            const newMsg = {
+                senderId: myUid,
+                targetId: activeChatId,
+                text: text,
+                time: Date.now()
+            };
+
+            // Save to local storage for local persistence
+            const key = getChatKey();
+            const msgsRaw = localStorage.getItem(key);
+            let msgs = msgsRaw ? JSON.parse(msgsRaw) : [];
+            msgs.push(newMsg);
+            localStorage.setItem(key, JSON.stringify(msgs));
+
+            // Inform server via Socket.io
+            socket.emit('private_message', newMsg);
+
+            // Add locally
+            addMessageToUI(newMsg.text, true, newMsg.time);
+            chatInput.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') sendMessage();
+        });
+
+        // 6. Listen for incoming messages from WebSockets
+        socket.on('private_message', (msgData) => {
+            // Check if this message involves me
+            if (msgData.targetId === myUid || msgData.senderId === myUid) {
+                // Determine the correct thread key
+                const otherPartyId = msgData.senderId === myUid ? msgData.targetId : msgData.senderId;
+                const key = "chat_" + [myUid, otherPartyId].sort().join('_');
+                
+                // Save it locally if we are receiving it (we already saved our own sends)
+                if (msgData.senderId !== myUid) {
+                    const msgsRaw = localStorage.getItem(key);
+                    let msgs = msgsRaw ? JSON.parse(msgsRaw) : [];
+                    msgs.push(msgData);
+                    localStorage.setItem(key, JSON.stringify(msgs));
+                }
+
+                // If this is the active chat window, redraw
+                if (activeChatId === otherPartyId) {
+                    loadMessages();
+                } else if (msgData.senderId !== myUid) {
+                    // Optional: show a notification dot on the contact in the sidebar
+                    renderContacts(); 
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
