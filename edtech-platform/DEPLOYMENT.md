@@ -4,18 +4,17 @@ This document outlines exactly how to deploy the SkillTrix Platform into a produ
 
 ## Frontend Deployment (Vercel)
 
-The frontend is currently a pure HTML/CSS/JS application residing in the `frontend` folder (along with `admin-panel`). It does not require a build step right now.
+The public frontend is built from the repository root using the checked-in `vercel.json`. It copies only the public pages, scripts, styles and components to `dist/`, with `index.html` at the root.
 
-1. **GitHub Flow**: Commit the entire `edtech-platform` repository to GitHub.
-2. **Vercel Setup**:
-   - Go to [Vercel](https://vercel.com/) and click **Add New Project**.
-   - Import your GitHub repository.
-   - **Important Folder Configuration**: Under "Framework Preset", keep it as "Other". Under "Root Directory", select the `frontend/` folder.
-   - Click **Deploy**. Vercel will host your static files automatically and provide a global CDN URL (e.g., `https://skilltrix.vercel.app`).
-   - *Note*: If you need the Admin panel deployed as well, you may need a build step that copies `admin-panel` into the Vercel output, or host it under a sub-path proxy.
+- Framework preset: **Other**
+- Root directory: repository root
+- Build command: `node scripts/build-frontend.mjs`
+- Output directory: `dist`
+- No dependency installation is needed for this static build.
 
-3. **Environment Setup (Frontend)**: 
-   - Ensure you update `frontend/scripts` to use your production backend URL (e.g., `https://skilltrix-api.onrender.com/api/courses`) instead of `localhost`.
+For a local static preview, run `node scripts/build-frontend.mjs`, then serve `dist` with a local static HTTP server. The admin panel, backend, environment files and service-account credentials are not copied.
+
+The static frontend is not the production API. Configure the backend and Firebase services separately before enabling production account, data or payment flows. Never put private credentials in frontend assets.
 
 ---
 
